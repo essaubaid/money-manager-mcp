@@ -17,6 +17,20 @@ export const DateSchema = z
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format");
 
 /**
+ * Transaction datetime in YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss format.
+ * Date-only values are normalized to midnight (T00:00:00) to match
+ * the Money Manager web app payload.
+ */
+export const DateTimeSchema = z
+  .string()
+  .regex(
+    /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2})?$/,
+    "Date must be YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss",
+  )
+  .transform((value: string) =>
+    value.includes("T") ? value : `${value}T00:00:00`,
+  );
+/**
  * Non-empty string
  */
 export const NonEmptyString = z.string().min(1, "String cannot be empty");
@@ -104,7 +118,7 @@ export type TransactionListInput = z.infer<typeof TransactionListInputSchema>;
  * Input schema for transaction_create tool
  */
 export const TransactionCreateInputSchema = z.object({
-  mbDate: DateSchema,
+  mbDate: DateTimeSchema,
   assetId: AssetIdSchema,
   payType: NonEmptyString,
   mcid: CategoryIdSchema,
@@ -127,7 +141,7 @@ export type TransactionCreateInput = z.infer<
  */
 export const TransactionUpdateInputSchema = z.object({
   id: TransactionIdSchema,
-  mbDate: DateSchema,
+  mbDate: DateTimeSchema,
   assetId: AssetIdSchema,
   payType: NonEmptyString,
   mcid: CategoryIdSchema,

@@ -64,7 +64,7 @@ Creates a new income or expense transaction.
 **Parameters:**
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `mbDate` | string | Yes | Transaction date (YYYY-MM-DD) |
+| `mbDate` | string | Yes | Transaction date/time (`YYYY-MM-DD` or `YYYY-MM-DDTHH:mm:ss`). Date-only values default to `T00:00:00`. |
 | `assetId` | string | Yes | Asset/Account ID |
 | `payType` | string | Yes | Payment type name |
 | `mcid` | string | Yes | Category ID |

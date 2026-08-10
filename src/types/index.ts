@@ -44,7 +44,9 @@ export interface Transaction {
 /**
  * Input for creating a new transaction
  */
+// TODO: No direct use found — duplicates TransactionCreateInputSchema / z.infer in src/schemas/index.ts. Delete to reduce drift.
 export interface TransactionCreateInput {
+  /** YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss */
   mbDate: string;
   assetId: string;
   payType: string;
@@ -62,8 +64,10 @@ export interface TransactionCreateInput {
 /**
  * Input for updating a transaction
  */
+// TODO: No direct use found — duplicates TransactionUpdateInputSchema / z.infer in src/schemas/index.ts. Delete to reduce drift.
 export interface TransactionUpdateInput {
   id: string;
+  /** YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss */
   mbDate: string;
   assetId: string;
   payType: string;

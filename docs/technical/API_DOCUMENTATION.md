@@ -224,7 +224,7 @@ Where `MONEY_MANAGER_BASE_URL` is your Money Manager server address (e.g., `http
 **Request Parameters:**
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `mbDate` | date | Yes | Transaction date (YYYY-MM-DD) |
+| `mbDate` | datetime | Yes | Transaction date/time (`YYYY-MM-DD` or `YYYY-MM-DDTHH:mm:ss`). Date-only values are sent as midnight (`T00:00:00`). |
 | `assetId` | string | Yes | Asset/Account ID |
 | `toAssetId` | string | No | Target asset ID (for transfers) |
 | `targetAssetId` | string | No | Target asset ID |
@@ -636,7 +636,7 @@ Where `MONEY_MANAGER_BASE_URL` is your Money Manager server address (e.g., `http
 ```javascript
 {
   id: string,           // Transaction ID
-  mbDate: date,         // Transaction date (YYYY-MM-DD)
+  mbDate: datetime,     // YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss
   assetId: string,      // Asset/Account ID
   toAssetId: string,    // Target asset ID (for transfers)
   targetAssetId: string,// Alternative target asset ID

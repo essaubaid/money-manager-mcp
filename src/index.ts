@@ -77,7 +77,8 @@ const TOOL_DEFINITIONS = [
       properties: {
         mbDate: {
           type: "string",
-          description: "Transaction date (YYYY-MM-DD)",
+          description:
+            "Transaction date/time (YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss). Date-only values default to T00:00:00.",
         },
         assetId: { type: "string", description: "Asset/Account ID" },
         payType: { type: "string", description: "Payment type name" },
@@ -122,7 +123,8 @@ const TOOL_DEFINITIONS = [
         id: { type: "string", description: "Transaction ID" },
         mbDate: {
           type: "string",
-          description: "Transaction date (YYYY-MM-DD)",
+          description:
+            "Transaction date/time (YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss). Date-only values default to T00:00:00.",
         },
         assetId: { type: "string", description: "Asset/Account ID" },
         payType: { type: "string", description: "Payment type name" },
